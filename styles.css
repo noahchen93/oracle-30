@@ -1,0 +1,174 @@
+/* Base styles */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.font-geist-mono {
+    font-family: monospace;
+}
+
+/* Dark mode styles */
+.dark-mode {
+    background-color: #121212;
+    color: #e4e4e4;
+}
+
+.dark-mode .bg-white {
+    background-color: #1e1e1e;
+    border-color: #333;
+}
+
+.dark-mode .text-gray-900 {
+    color: #ffffff;
+}
+
+.dark-mode .text-gray-800 {
+    color: #f0f0f0;
+}
+
+.dark-mode .text-gray-700, 
+.dark-mode .text-gray-600 {
+    color: #d0d0d0;
+}
+
+.dark-mode .bg-gray-50 {
+    background-color: #2a2a2a;
+    border-color: #3a3a3a;
+}
+
+.dark-mode .hover\:bg-gray-200:hover {
+    background-color: #3a3a3a;
+}
+
+.dark-mode .border-gray-100,
+.dark-mode .border-gray-200 {
+    border-color: #333;
+}
+
+.dark-mode .shadow-sm {
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.dark-mode a:not(.hover\:text-blue-600) {
+    color: #66b3ff;
+}
+
+.dark-mode a.hover\:text-blue-600:hover {
+    color: #66b3ff !important;
+}
+
+/* Timeline styles */
+.timeline-container {
+    position: relative;
+    padding: 0 0 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 100%;
+}
+
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 30px;
+    width: 2px;
+    background-color: #e5e7eb;
+}
+
+.dark-mode .timeline-container::before {
+    background-color: #3a3a3a;
+}
+
+.timeline-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding-left: 60px;
+    min-width: 300px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 24px;
+    top: 30px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: #6366f1;
+    border: 3px solid #fff;
+    z-index: 1;
+}
+
+.dark-mode .timeline-dot {
+    border-color: #1e1e1e;
+}
+
+.timeline-date {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.timeline-content {
+    flex: 1;
+}
+
+/* Formula rendering */
+.katex-render {
+    overflow-x: auto;
+    padding: 10px 0;
+}
+
+.katex-render::-webkit-scrollbar {
+    height: 4px;
+}
+
+.katex-render::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 2px;
+}
+
+.katex-render::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 2px;
+}
+
+.katex-render::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Interactive elements */
+button {
+    cursor: pointer;
+}
+
+code {
+    background-color: rgba(0, 0, 0, 0.05);
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-family: monospace;
+}
+
+.dark-mode code {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .timeline-content {
+        padding: 12px;
+    }
+    
+    .timeline-item {
+        padding-left: 50px;
+    }
+    
+    .timeline-dot {
+        left: 22px;
+    }
+    
+    .timeline-container::before {
+        left: 28px;
+    }
+}

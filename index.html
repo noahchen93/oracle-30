@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Demystifying Bayesian Theory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/contrib/auto-render.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/lucide-css@latest" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans leading-relaxed">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Header -->
+        <header class="mb-12">
+            <div class="flex items-center justify-between">
+                <h1 class="text-4xl font-bold tracking-tight text-gray-900">Demystifying Bayesian Theory</h1>
+                <div class="flex items-center space-x-3">
+                    <button id="dark-mode-toggle" class="p-2 rounded-full hover:bg-gray-200 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </button>
+                    <button id="share-button" class="p-2 rounded-full hover:bg-gray-200 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-share-2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                    </button>
+                </div>
+            </div>
+            <p class="mt-4 text-xl text-gray-600">A practical guide to understanding probability in everyday life</p>
+        </header>
+
+        <!-- Table of Contents -->
+        <nav class="p-4 mb-8 bg-white rounded-lg shadow-sm border border-gray-100">
+            <h2 class="text-lg font-semibold mb-3 font-geist-mono">Table of Contents</h2>
+            <ul class="space-y-2 text-gray-700">
+                <li class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 text-gray-400"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    <a href="#introduction" class="hover:text-blue-600 transition">Introduction</a>
+                </li>
+                <li class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 text-gray-400"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+                    <a href="#core-concepts" class="hover:text-blue-600 transition">Core Concepts</a>
+                </li>
+                <li class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 text-gray-400"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M11 18H8a2 2 0 0 1-2-2V9"/></svg>
+                    <a href="#applications" class="hover:text-blue-600 transition">Real-World Applications</a>
+                </li>
+                <li class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 text-gray-400"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                    <a href="#pitfalls" class="hover:text-blue-600 transition">Common Pitfalls</a>
+                </li>
+                <li class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 text-gray-400"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <a href="#history" class="hover:text-blue-600 transition">History</a>
+                </li>
+                <li class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 text-gray-400"><rect width="8" height="8" x="2" y="2" rx="2"/><path d="M14 2c1.1 0 2 .9 2 2v4a2 2 0 0 1-2 2"/><path d="M20 2c1.1 0 2 .9 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4"/><path d="M14 14a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-4Z"/></svg>
+                    <a href="#conclusion" class="hover:text-blue-600 transition">Conclusion</a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Introduction Section -->
+        <section id="introduction" class="mb-12">
+            <div class="flex items-center mb-4">
+                <div class="p-1.5 bg-blue-100 rounded-lg mr-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-600"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                </div>
+                <h2 class="text-2xl font-bold">Introduction</h2>
+            </div>
+            
+            <div class="prose max-w-none">
+                <p>Bayesian theory might sound like complex mathematical jargon, but it's actually a framework we intuitively use every day. At its core, it's about how we update our beliefs when we encounter new evidence.</p>
+                
+                <p>Imagine you're deciding whether to take an umbrella before leaving home. You check the weather forecast (70% chance of rain), look at the dark clouds outside, and recall that yesterday's similar forecast resulted in a downpour. All these pieces of information shape your final decision.</p>
+                
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 my-4">
+                    <p class="text-sm text-gray-600 mb-2 font-medium">Why Bayesian thinking matters:</p>
+                    <ul class="list-disc pl-5 space-y-1 text-sm">
+                        <li>It helps us make better decisions under uncertainty</li>
+                        <li>It provides a framework for combining prior knowledge with new evidence</li>
+                        <li>It encourages us to think probabilistically rather than in black and white</li>
+                        <li>It's used in countless fields from medicine to artificial intelligence</li>
+                    </ul>
+                </div>
+                
+                <p>This guide will demystify Bayesian theory using simple language and practical examples, showing you how this powerful concept applies to everyday life and decision-making.</p>
+            </div>
+        </section>
+
+        <!-- Core Concepts Section -->
+        <section id="core-concepts" class="mb-12">
+            <div class="flex items-center mb-4">
+                <div class="p-1.5 bg-green-100 rounded-lg mr-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-600"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+                </div>
+                <h2 class="text-2xl font-bold">Core Concepts</h2>
+            </div>
+            
+            <div class="prose max-w-none">
+                <div class="my-6">
+                    <p>Bayesian thinking revolves around three key components:</p>
+                    
+                    <!-- Interactive diagram -->
+                    <div class="my-6 py-4 flex justify-center">
+                        <img src="bayesian-diagram.svg" alt="Bayesian Inference Process" class="w-full max-w-md">
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg shadow-sm p-5 border border-gray-100">
+                        <h3 class="font-bold text-lg mb-2 text-blue-700">Prior Probability</h3>
+                        <p>Your initial belief before seeing new evidence.</p>
+                        
+                        <div class="mt-3 bg-blue-50 rounded-md p-3">
+                            <p class="text-sm"><strong>Analogy:</strong> Think of it as your starting point on a map. Before you receive directions, you have some idea of where you are, even if it's vague.</p>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <p class="text-sm text-gray-700"><strong>Example:</strong> Before testing a patient, a doctor might estimate a 5% chance they have a particular disease based on their age, symptoms, and medical history.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-5 border border-gray-100">
+                        <h3 class="font-bold text-lg mb-2 text-green-700">Likelihood</h3>
+                        <p>The probability of observing the evidence, given your belief is true.</p>
+                        
+                        <div class="mt-3 bg-green-50 rounded-md p-3">
+                            <p class="text-sm"><strong>Analogy:</strong> It's like the reliability of a witness. If your friend is usually right about movie recommendations, their opinion carries more weight.</p>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <p class="text-sm text-gray-700"><strong>Example:</strong> A medical test correctly identifies a disease 90% of the time when it's present (sensitivity) and gives a false positive only 1% of the time when it's absent (specificity).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-5 border border-gray-100">
+                        <h3 class="font-bold text-lg mb-2 text-purple-700">Posterior Probability</h3>
+                        <p>Your updated belief after considering the new evidence.</p>
+                        
+                        <div class="mt-3 bg-purple-50 rounded-md p-3">
+                            <p class="text-sm"><strong>Analogy:</strong> It's your new position on the map after following directions. The more reliable the directions, the more confident you are in your new position.</p>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <p class="text-sm text-gray-700"><strong>Example:</strong> After a positive test result, the doctor updates the probability of disease from 5% to 82%, which guides treatment decisions.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="my-6">
+                    <h3 class="font-bold text-lg mb-2">Bayes' Theorem: The Mathematical Formula</h3>
+                    <p>All these concepts come together in Bayes' Theorem:</p>
+                    
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 my-4 flex justify-center">
+                        <div id="formula" class="text-xl"></div>
+                    </div>
+                    
+                    <p class="mt-3">Where:</p>
+                    <ul class="list-disc pl-5 my-2">
+                        <li>P(A|B) is the posterior probability: the probability of A given B has occurred</li>
+                        <li>P(B|A) is the likelihood: the probability of B given A</li>
+                        <li>P(A) is the prior probability of A</li>
+                        <li>P(B) is the total probability of B</li>
+                    </ul>
+                    
+                    <p>Don't worry about memorizing the formula. Focus instead on the concept of updating beliefs based on new evidence.</p>
+                </div>
+                
+                <div class="my-6">
+                    <h3 class="font-bold text-lg mb-2">The Beauty of Bayesian Inference</h3>
+                    <p>Bayesian thinking is powerful because it combines:</p>
+                    <ul class="list-disc pl-5 my-2">
+                        <li>What we already know (prior knowledge)</li>
+                        <li>New information we observe (evidence)</li>
+                        <li>The reliability of that information (likelihood)</li>
+                        <li>To produce a better-informed belief (posterior)</li>
+                    </ul>
+                    
+                    <div class="bg-amber-50 border border-amber-100 rounded-lg p-4 my-4">
+                        <p class="text-sm font-medium text-amber-800">From the knowledge base: Thinking in terms of causes</p>
+                        <p class="text-sm text-amber-700 mt-1">Bayesian reasoning excels at listing possible causes for an observation and determining which is most likely. For example, if you hear hoofbeats, is it more likely to be horses or zebras? The answer depends on your prior knowledge (are you in Kentucky or Kenya?) and the likelihood of each scenario.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real-World Applications Section -->
+        <section id="applications" class="mb-12">
+            <div class="flex items-center mb-4">
+                <div class="p-1.5 bg-purple-100 rounded-lg mr-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-purple-600"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M11 18H8a2 2 0 0 1-2-2V9"/></svg>
+                </div>
+                <h2 class="text-2xl font-bold">Real-World Applications</h2>
+            </div>
+            
+            <div class="prose max-w-none">
+                <p>Bayesian thinking appears in countless aspects of our lives. Here are some of the most practical applications:</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
+                    <div class="bg-white rounded-lg shadow-sm p-5 border border-gray-100">
+                        <h3 class="font-bold text-lg mb-2">Everyday Inference</h3>
+                        <p class="text-sm text-gray-700">We constantly update our beliefs based on new information:</p>
+                        <ul class="list-disc pl-5 mt-2 text-sm">
+                            <li>Judging if someone is trustworthy based on multiple interactions</li>
+                            <li>Predicting if you'll enjoy a movie based on reviews and your taste</li>
+                            <li>Estimating travel time based on past experience and current traffic</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-5 border border-gray-100">
+                        <h3 class="font-bold text-lg mb-2">Decision Making</h3>
+                        <p class="text-sm text-gray-700 mb-2">From the knowledge base:</p>
+                        <ul class="list-disc pl-5 text-sm">
+                            <li>Richard Lehman (business professor) used Bayesian thinking to navigate uncertainty in investments</li>
+                            <li>George Soros's "reflexivity" concept mirrors Bayesian updating with market feedback</li>
+                            <li>A father facing surgery options—the principle of weighing evidence in high-stakes decisions</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-5 border border-gray-100">
+                        <h3 class="font-bold text-lg mb-2">Scientific Research</h3>
+                        <p class="text-sm text-gray-700">Scientists use Bayesian methods to:</p>
+                        <ul class="list-disc pl-5 mt-2 text-sm">
+                            <li>Update hypotheses based on experimental results</li>
+                            <li>Quantify certainty in findings</li>
+                            <li>Compare competing theories based on observed data</li>
+                            <li>Design more efficient experiments</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-5 border border-gray-100">
+                        <h3 class="font-bold text-lg mb-2">Debunking Fallacies</h3>
+                        <p class="text-sm text-gray-700">From the knowledge base, Bayesian thinking helps expose flawed reasoning:</p>
+                        <ul class="list-disc pl-5 mt-2 text-sm">
+                            <li>The "suspicious neighbor" fallacy (智子疑邻)—misjudging based on a single coincidence</li>
+                            <li>"Waiting for rabbits" (守株待兔)—overvaluing past successes without considering probabilities</li>
+                            <li>Success stories that ignore base rates and selection bias</li>
+                            <li>Conspiracy theories that fail to account for simpler explanations</li>
+                            <li>Astrology that relies on confirmation bias</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-5 border border-gray-100" id="medical-example">
+                        <h3 class="font-bold text-lg mb-2">Medical Diagnosis</h3>
+                        <p class="text-sm text-gray-700">Doctors use Bayesian reasoning every day:</p>
+                        
+                        <div class="mt-2 bg-blue-50 rounded-md p-3">
+                            <p class="text-sm font-medium">Interactive Example:</p>
+                            <p class="text-xs mt-1">A disease affects 1% of the population. The test is 90% accurate for positive cases and 95% accurate for negative cases.</p>
+                            
+                            <div class="mt-2">
+                                <p class="text-xs font-medium">If your test is positive, what's the probability you have the disease?</p>
+                                <button id="calculate-btn" class="mt-1 text-xs bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 transition">Calculate</button>
+                                <div id="calculation-result" class="mt-2 text-sm hidden"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-5 border border-gray-100">
+                        <h3 class="font-bold text-lg mb-2">Dog Probability</h3>
+                        <p class="text-sm text-gray-700 mb-2">From the knowledge base:</p>
+                        <p class="text-sm">Imagine you hear barking. What's the probability it's a dog?</p>
+                        <ul class="list-disc pl-5 mt-2 text-sm">
+                            <li>Prior: How common are dogs in this area?</li>
+                            <li>Likelihood: How similar is this sound to dog barking vs. other animals?</li>
+                            <li>Posterior: Your updated belief it's a dog after hearing the sound</li>
+                        </ul>
+                        <p class="text-sm mt-2">This simple example shows how we intuitively use Bayesian reasoning.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Common Pitfalls Section -->
+        <section id="pitfalls" class="mb-12">
+            <div class="flex items-center mb-4">
+                <div class="p-1.5 bg-red-100 rounded-lg mr-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-600"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                </div>
+                <h2 class="text-2xl font-bold">Common Pitfalls</h2>
+            </div>
+            
+            <div class="prose max-w-none">
+                <p>Even when we try to think probabilistically, we often fall into these mental traps:</p>
+                
+                <div class="my-6 space-y-5">
+                    <div class="bg-white rounded-lg shadow-sm p-5 border border-gray-100">
+                        <h3 class="font-bold text-lg mb-2 text-red-700">Base Rate Neglect</h3>
+                        <p>The tendency to ignore the background probability of an event.</p>
+                        
+                        <div class="mt-3 bg-red-50 rounded-md p-3">
+                            <p class="text-sm"><strong>From the knowledge base:</strong> The plane crash example</p>
+                            <p class="text-sm mt-1">When we hear about a plane crash, we might feel flying is dangerous. But we ignore the base rate: commercial air travel has approximately 1 fatality per 16 million flights, making it far safer than driving.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-5 border border-gray-100">
+                        <h3 class="font-bold text-lg mb-2 text-red-700">Confirmation Bias</h3>
+                        <p>Seeking and favoring evidence that supports our existing beliefs.</p>
+                        
+                        <div class="mt-3">
+                            <p class="text-sm text-gray-700">We selectively remember times when our intuitions were correct and forget when they were wrong. A true Bayesian thinker considers all evidence, not just confirming evidence.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-5 border border-gray-100">
+                        <h3 class="font-bold text-lg mb-2 text-red-700">The Conjunction Fallacy</h3>
+                        <p>Believing that specific conditions are more probable than general ones.</p>
+                        
+                        <div class="mt-3">
+                            <p class="text-sm text-gray-700">The famous "Linda problem" shows this: people rate "Linda is a bank teller and active in the feminist movement" as more likely than "Linda is a bank teller," which is mathematically impossible.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-5 border border-gray-100">
+                        <h3 class="font-bold text-lg mb-2 text-red-700">Ancient Wisdom</h3>
+                        <p class="text-sm text-gray-700"><strong>From the knowledge base:</strong> The ancient Chinese saying "毋意,毋必,毋固,毋我" (avoid prejudice, dogmatism, obstinacy, and egotism) mirrors Bayesian principles. It warns against:</p>
+                        <ul class="list-disc pl-5 mt-2 text-sm">
+                            <li>Letting preconceptions dictate your conclusions</li>
+                            <li>Being absolutely certain without sufficient evidence</li>
+                            <li>Refusing to update beliefs when faced with new information</li>
+                            <li>Letting personal biases distort your reasoning</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history" class="mb-12">
+            <div class="flex items-center mb-4">
+                <div class="p-1.5 bg-amber-100 rounded-lg mr-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-600"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <h2 class="text-2xl font-bold">History</h2>
+            </div>
+            
+            <div class="prose max-w-none">
+                <div class="my-4">
+                    <p>The story of Bayesian theory is one of brilliant insights, controversy, and eventual vindication:</p>
+                    
+                    <div class="overflow-x-auto mt-4">
+                        <div class="flex min-w-full">
+                            <div class="timeline-container">
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-date">1763</div>
+                                    <div class="timeline-content bg-white rounded-lg shadow-sm p-4 border border-gray-100">
+                                        <h3 class="font-bold text-md">Thomas Bayes</h3>
+                                        <p class="text-sm text-gray-700 mt-1">A Presbyterian minister and mathematician whose work "An Essay towards solving a Problem in the Doctrine of Chances" was published posthumously, introducing his revolutionary theorem.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-date">1774</div>
+                                    <div class="timeline-content bg-white rounded-lg shadow-sm p-4 border border-gray-100">
+                                        <h3 class="font-bold text-md">Richard Price</h3>
+                                        <p class="text-sm text-gray-700 mt-1">Edited and published Bayes' work, recognizing its importance for inferring causes from observed effects—a reversal of traditional probability.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-date">Early 1800s</div>
+                                    <div class="timeline-content bg-white rounded-lg shadow-sm p-4 border border-gray-100">
+                                        <h3 class="font-bold text-md">Pierre-Simon Laplace</h3>
+                                        <p class="text-sm text-gray-700 mt-1">Independently developed and expanded Bayesian methods, applying them to celestial mechanics, population statistics, and legal matters.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-date">20th Century</div>
+                                    <div class="timeline-content bg-white rounded-lg shadow-sm p-4 border border-gray-100">
+                                        <h3 class="font-bold text-md">Frequentist Dominance</h3>
+                                        <p class="text-sm text-gray-700 mt-1">For much of the 20th century, the frequentist approach (focusing on hypothetical repeated experiments) dominated statistics, with Bayesian methods criticized for their "subjective" nature.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-date">Modern Era</div>
+                                    <div class="timeline-content bg-white rounded-lg shadow-sm p-4 border border-gray-100">
+                                        <h3 class="font-bold text-md">Bayesian Renaissance</h3>
+                                        <p class="text-sm text-gray-700 mt-1">Computing advances enabled complex Bayesian calculations, leading to widespread adoption in artificial intelligence, machine learning, and scientific research.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-amber-50 border border-amber-100 rounded-lg p-4 my-6">
+                        <p class="text-sm font-medium text-amber-800">From the knowledge base:</p>
+                        <p class="text-sm text-amber-700 mt-1">The frequentist-Bayesian debate represented fundamentally different views of probability. Frequentists defined probability as the long-run frequency of events in repeated trials, while Bayesians viewed it as a degree of belief that could be updated with new evidence. This philosophical difference led to decades of academic tension.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion Section -->
+        <section id="conclusion" class="mb-12">
+            <div class="flex items-center mb-4">
+                <div class="p-1.5 bg-gray-100 rounded-lg mr-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-600"><rect width="8" height="8" x="2" y="2" rx="2"/><path d="M14 2c1.1 0 2 .9 2 2v4a2 2 0 0 1-2 2"/><path d="M20 2c1.1 0 2 .9 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4"/><path d="M14 14a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-4Z"/></svg>
+                </div>
+                <h2 class="text-2xl font-bold">Conclusion</h2>
+            </div>
+            
+            <div class="prose max-w-none">
+                <p>Bayesian thinking isn't just a mathematical tool—it's a powerful mental framework for navigating our uncertain world. By understanding the interplay between prior beliefs and new evidence, we can:</p>
+                
+                <ul class="list-disc pl-5 my-4">
+                    <li>Make more rational decisions</li>
+                    <li>Avoid common cognitive biases</li>
+                    <li>Update our beliefs proportionally to the strength of evidence</li>
+                    <li>Maintain appropriate uncertainty when information is limited</li>
+                    <li>Communicate more clearly about probabilities and risks</li>
+                </ul>
+                
+                <p>Whether you're a doctor diagnosing patients, an investor evaluating opportunities, a scientist testing hypotheses, or simply someone trying to make sense of the world, Bayesian thinking provides a coherent framework for reasoning under uncertainty.</p>
+                
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-5 my-6">
+                    <h3 class="font-bold text-lg mb-2">Key Takeaways</h3>
+                    <ul class="list-disc pl-5">
+                        <li>Start with what you know (prior)</li>
+                        <li>Weigh new evidence appropriately (likelihood)</li>
+                        <li>Update your beliefs proportionally (posterior)</li>
+                        <li>Repeat this process as new information arrives</li>
+                        <li>Be aware of cognitive biases that can distort your reasoning</li>
+                    </ul>
+                    
+                    <p class="mt-4 text-gray-700">By embracing Bayesian thinking, you're not claiming certainty—you're acknowledging uncertainty and navigating it intelligently.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Share Module -->
+        <div id="share-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+            <div class="bg-white rounded-lg shadow-lg max-w-md w-full p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold">Share This Guide</h3>
+                    <button id="close-share" class="text-gray-500 hover:text-gray-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <button class="flex items-center justify-center gap-2 bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        Facebook
+                    </button>
+                    
+                    <button class="flex items-center justify-center gap-2 bg-blue-400 text-white py-2 px-4 rounded hover:bg-blue-500 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
+                        Twitter
+                    </button>
+                    
+                    <button class="flex items-center justify-center gap-2 bg-green-600 text-white py-2 px-4 rounded hover:bg-green-700 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        WhatsApp
+                    </button>
+                    
+                    <button class="flex items-center justify-center gap-2 bg-blue-700 text-white py-2 px-4 rounded hover:bg-blue-800 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        LinkedIn
+                    </button>
+                </div>
+                
+                <div class="mt-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Copy Link</label>
+                    <div class="flex">
+                        <input type="text" value="https://example.com/bayesian-theory" class="block w-full rounded-l-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2 border" readonly>
+                        <button class="bg-gray-200 px-4 rounded-r-md hover:bg-gray-300 transition">Copy</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-12 pt-8 border-t border-gray-200 text-center text-gray-500 text-sm">
+            <p>Built with <a href="https://flowith.net" target="_blank" class="text-blue-600 hover:underline">Flowith Oracle</a>.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Prevent zooming
+        window.addEventListener("wheel", (e)=> {
+            const isPinching = e.ctrlKey
+            if(isPinching) e.preventDefault()
+        }, { passive: false })
+    </script>
+</body>
+</html>
